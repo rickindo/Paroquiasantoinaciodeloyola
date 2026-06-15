@@ -1,0 +1,338 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║            🏰 PARÓQUIA SANTO INÁCIO DE LOYOLA - SISTEMA COMPLETO          ║
+║                                                                            ║
+║    Sistema Dinâmico com CMS para Gerenciar Site de Paróquia Católica     ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📦 CONTEÚDO ENTREGUE
+═════════════════════════════════════════════════════════════════════════════
+
+✅ Backend Completo (Node.js + Express + SQLite)
+   • Servidor API com 5 módulos (auth, pastorals, news, gallery, pages)
+   • Autenticação JWT com 7 dias de expiração
+   • Banco de dados com 8 tabelas relacionadas
+   • Suporte a upload de imagens
+   • CORS configurado
+
+✅ Frontend Completo (React + Vite)
+   • Site público com 5 páginas dinâmicas
+   • Painel administrativo com 4 módulos CRUD
+   • Design responsivo (mobile/tablet/desktop)
+   • Sistema de cores litúrgicas elegante
+   • Galeria com lightbox
+
+✅ Documentação Completa
+   • README.md - Guia completo
+   • GUIA_RAPIDO.md - Quick start 5 minutos
+   • docs/ARQUITETURA.md - Documentação técnica
+   • docs/SEGURANCA_DEPLOYMENT.md - Deploy e segurança
+
+═════════════════════════════════════════════════════════════════════════════
+
+🚀 INÍCIO RÁPIDO (5 MINUTOS)
+═════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Instale as Dependências
+────────────────────────────────
+
+Abra 2 terminais:
+
+Terminal 1 - Backend:
+$ cd backend
+$ npm install
+
+Terminal 2 - Frontend:
+$ cd frontend
+$ npm install
+
+
+PASSO 2: Configure o Ambiente
+─────────────────────────────
+
+Crie arquivo: backend/.env
+────────────────────────────────
+NODE_ENV=development
+PORT=5000
+JWT_SECRET=sua_chave_secreta_aqui_minimo_32_caracteres
+DATABASE_PATH=./database.sqlite
+CORS_ORIGIN=http://localhost:3000
+
+
+Crie arquivo: frontend/.env
+────────────────────────────────
+VITE_API_URL=http://localhost:5000/api
+
+
+PASSO 3: Inicie os Servidores
+──────────────────────────────
+
+Terminal 1 - Backend:
+$ cd backend
+$ npm run dev
+>> Server rodando em http://localhost:5000
+
+Terminal 2 - Frontend:
+$ cd frontend
+$ npm run dev
+>> Site disponível em http://localhost:3000
+
+
+PASSO 4: Acesse o Sistema
+───────────────────────────
+
+Site Público:         http://localhost:3000
+Painel Administrativo: http://localhost:3000/admin/login
+
+Credenciais Demo:
+├─ Email:  admin@paroquia.com
+└─ Senha:  admin123
+
+═════════════════════════════════════════════════════════════════════════════
+
+📊 ESTRUTURA DO PROJETO
+═════════════════════════════════════════════════════════════════════════════
+
+Site-da-Paroquia/
+│
+├─ backend/
+│  ├─ src/
+│  │  ├─ server.js              (Entry point)
+│  │  ├─ config/database.js     (SQLite setup)
+│  │  ├─ middleware/auth.js     (JWT)
+│  │  └─ routes/                (5 módulos de API)
+│  │     ├─ auth.js
+│  │     ├─ pastorals.js
+│  │     ├─ news.js
+│  │     ├─ gallery.js
+│  │     └─ pages.js
+│  │
+│  ├─ package.json
+│  ├─ .env.example
+│  └─ database.sqlite           (Auto-criado)
+│
+├─ frontend/
+│  ├─ src/
+│  │  ├─ App.jsx                (Router principal)
+│  │  ├─ services/api.js        (API client)
+│  │  ├─ pages/                 (Públicas)
+│  │  │  ├─ Home.jsx
+│  │  │  ├─ Pastorals.jsx
+│  │  │  ├─ PastoralDetail.jsx
+│  │  │  ├─ Gallery.jsx
+│  │  │  └─ History.jsx
+│  │  ├─ admin/                 (Painel admin)
+│  │  │  ├─ AdminLogin.jsx
+│  │  │  ├─ AdminDashboard.jsx
+│  │  │  ├─ AdminLayout.jsx
+│  │  │  └─ modules/
+│  │  │     ├─ AdminPastorals.jsx
+│  │  │     ├─ AdminNews.jsx
+│  │  │     ├─ AdminGallery.jsx
+│  │  │     └─ AdminPages.jsx
+│  │  └─ styles/
+│  │     ├─ global.css
+│  │     └─ theme.css
+│  │
+│  ├─ package.json
+│  ├─ vite.config.js
+│  └─ index.html
+│
+├─ docs/
+│  ├─ QUICK_START.md
+│  ├─ ARQUITETURA.md
+│  └─ SEGURANCA_DEPLOYMENT.md
+│
+├─ README.md
+├─ GUIA_RAPIDO.md
+└─ .gitignore
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎯 FUNCIONALIDADES PRINCIPAIS
+═════════════════════════════════════════════════════════════════════════════
+
+SITE PÚBLICO
+────────────
+✓ Home                - Banner hero, horários, últimas notícias
+✓ Pastorais           - Grid de todas as pastorais
+✓ Detalhe Pastoral    - Página individual com coordenadores
+✓ Galeria de Fotos    - Fotos por categoria com lightbox
+✓ Nossa História      - Página dinâmica editável
+✓ Responsivo          - Mobile, tablet, desktop
+
+
+PAINEL ADMINISTRATIVO
+─────────────────────
+✓ Dashboard           - Visão geral e acesso aos módulos
+✓ Pastorais           - CRUD de pastorais e coordenadores
+✓ Notícias            - CRUD com título, data, imagem, conteúdo
+✓ Galeria             - Criar álbuns, adicionar/remover imagens
+✓ Páginas             - Editar "Nossa História"
+✓ Autenticação        - Login seguro com JWT
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🔐 LOGIN DEMO
+═════════════════════════════════════════════════════════════════════════════
+
+Após iniciar tudo, acesse: http://localhost:3000/admin/login
+
+Email: admin@paroquia.com
+Senha: admin123
+
+(Você pode criar novos usuários pelo painel depois)
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+📚 PRÓXIMOS PASSOS
+═════════════════════════════════════════════════════════════════════════════
+
+1. CUSTOMIZAR INFORMAÇÕES
+   ├─ Edite footer com endereço real
+   ├─ Atualize redes sociais
+   └─ Modifique telefone de contato
+
+2. ADICIONAR CONTEÚDO
+   ├─ Crie pastorais no painel admin
+   ├─ Publique notícias
+   ├─ Envie fotos para galeria
+   └─ Escreva "Nossa História"
+
+3. PERSONALIZAR CORES (opcional)
+   ├─ Abra: frontend/src/styles/theme.css
+   ├─ Modifique :root { --primary-gold, --dark-burgundy, etc }
+   └─ Veja mudanças em tempo real
+
+4. FAZER DEPLOY
+   ├─ Frontend: Vercel, Netlify, GitHub Pages
+   ├─ Backend: Railway, Render, Heroku
+   └─ Database: Persistir dados do SQLite
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+⚡ COMANDOS ÚTEIS
+═════════════════════════════════════════════════════════════════════════════
+
+Backend:
+$ npm run dev      # Iniciar em desenvolvimento (com nodemon)
+$ npm start        # Iniciar em produção
+$ npm run build    # Build (se aplicável)
+
+Frontend:
+$ npm run dev      # Dev server com HMR
+$ npm run build    # Build para produção
+$ npm run preview  # Visualizar build produção
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING
+═════════════════════════════════════════════════════════════════════════════
+
+Problema: CORS Error
+Solução:  Backend rodando em :5000? Frontend em :3000? .env correto?
+
+Problema: Token Expirado
+Solução:  Logout e faça login novamente em /admin/login
+
+Problema: Database Locked
+Solução:  Reinicie backend. Se persistir, delete database.sqlite
+
+Problema: Imagens não carregam
+Solução:  Use URLs públicas (Cloudinary, S3) não localhost
+
+Problema: npm install falha
+Solução:  Verifique Node.js v18+. Limpe node_modules, npm cache clean
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🎨 PALETA DE CORES (Litúrgica)
+═════════════════════════════════════════════════════════════════════════════
+
+--primary-gold:    #D4AF37  (Ouro primário - acentos)
+--dark-burgundy:   #4A0E1B  (Vinho - fundo solene)
+--dark-blue:       #1A3A52  (Azul escuro - profundidade)
+--white:           #FFFFFF  (Claridade e pureza)
+--light-gray:      #F8F9FA  (Fundos secundários)
+--medium-gray:     #E9ECEF  (Bordas e divisores)
+--dark-gray:       #495057  (Textos secundários)
+--text-dark:       #2C3E50  (Texto principal)
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+📝 BANCO DE DADOS
+═════════════════════════════════════════════════════════════════════════════
+
+O SQLite é criado automaticamente com:
+
+1. users           - Administradores (email, senha, nome, role)
+2. pastorals       - Pastorais com descrição e imagem
+3. coordinators    - Coordenadores de pastorais (FK → pastorals)
+4. news            - Notícias/Comunicados
+5. gallery_albums  - Álbuns de fotos
+6. gallery_images  - Imagens com legenda (FK → albums)
+7. pages           - Páginas dinâmicas (slug única)
+8. service_times   - Horários de missa (JSON)
+
+Relacionamentos:
+- coordinators → pastorals (Foreign Key)
+- gallery_images → gallery_albums (Foreign Key)
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+🚀 DEPLOY
+═════════════════════════════════════════════════════════════════════════════
+
+Frontend (recomendado: Vercel ou Netlify):
+$ npm run build
+Envie pasta 'dist/' para o host
+
+Backend (recomendado: Railway ou Render):
+Conecte repositório GitHub, set environment variables, auto-deploy
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+💡 DICAS
+═════════════════════════════════════════════════════════════════════════════
+
+✓ Todas as rotas admin estão protegidas (requer JWT)
+✓ Imagens podem ser URLs externas ou carregadas localmente
+✓ Token JWT expira em 7 dias
+✓ Senhas armazenadas com bcryptjs (seguro)
+✓ Design totalmente responsivo
+✓ Sem dependências externas pesadas
+✓ Fácil de customizar e expandir
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+📞 DOCUMENTAÇÃO
+═════════════════════════════════════════════════════════════════════════════
+
+Leia os arquivos:
+• README.md                     - Documentação completa
+• GUIA_RAPIDO.md               - Quick start
+• docs/QUICK_START.md          - 5 minutos
+• docs/ARQUITETURA.md          - Detalhes técnicos
+• docs/SEGURANCA_DEPLOYMENT.md - Segurança e deploy
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+✨ SISTEMA ENTREGUE E PRONTO PARA PRODUÇÃO ✨
+
+Desenvolvido com ❤️ para a Paróquia Santo Inácio de Loyola
+
+Que este site seja um instrumento de evangelização e comunhão!
+
+═════════════════════════════════════════════════════════════════════════════

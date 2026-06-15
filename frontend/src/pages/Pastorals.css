@@ -1,0 +1,170 @@
+.page-banner {
+  position: relative;
+  height: 350px;
+  background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-burgundy) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--white);
+  text-align: center;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350"><defs><pattern id="cross2" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20,0 L20,40 M0,20 L40,20" stroke="rgba(212,175,55,0.03)" stroke-width="1"/></pattern></defs><rect width="1200" height="350" fill="url(%23cross2)"/></svg>');
+  opacity: 0.5;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-banner h1 {
+  color: var(--white);
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-banner p {
+  font-size: 1.25rem;
+  opacity: 0.95;
+}
+
+.intro-text {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  line-height: 1.8;
+}
+
+.pastorais-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+.pastoral-card {
+  background: var(--white);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: var(--transition);
+  border-top: 3px solid var(--primary-gold);
+}
+
+.pastoral-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-dark);
+}
+
+.pastoral-image {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+}
+
+.pastoral-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.placeholder-image {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--light-gray), var(--medium-gray));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-gold);
+  font-size: 3rem;
+}
+
+.pastoral-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(74, 14, 27, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.pastoral-card:hover .pastoral-overlay {
+  opacity: 1;
+}
+
+.btn-overlay {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  background: var(--primary-gold);
+  color: var(--dark-burgundy);
+  padding: 0.75rem 1.5rem;
+}
+
+.pastoral-info {
+  padding: 2rem;
+}
+
+.pastoral-info h3 {
+  color: var(--dark-burgundy);
+  margin-bottom: 1rem;
+}
+
+.pastoral-description {
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.pastoral-meta {
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
+
+.cta-content {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.cta-content p {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .page-banner h1 {
+    font-size: 2rem;
+  }
+
+  .page-banner p {
+    font-size: 1rem;
+  }
+
+  .pastorais-grid {
+    grid-template-columns: 1fr;
+  }
+}

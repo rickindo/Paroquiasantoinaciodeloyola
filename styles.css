@@ -1,0 +1,1553 @@
+/* ============================================
+   PAROQUIA SANTO INACIO DE LOYOLA - STYLESHEET
+   ============================================ */
+
+/* ============================================
+   1. VARIABLES & THEME COLORS
+   ============================================ */
+:root {
+    --primary-gold: #D4AF37;
+    --dark-burgundy: #4A0E1B;
+    --dark-blue: #1A3A52;
+    --white: #FFFFFF;
+    --light-gray: #F8F9FA;
+    --medium-gray: #E9ECEF;
+    --dark-gray: #495057;
+    --text-dark: #2C3E50;
+    --accent-red: #A01E1E;
+    
+    --font-serif: 'Georgia', 'Garamond', serif;
+    --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    --transition: all 0.3s ease;
+    --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   2. RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--dark-burgundy);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-gold);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--dark-burgundy);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+/* ============================================
+   3. UTILITY CLASSES
+   ============================================ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-gold {
+    color: var(--primary-gold);
+}
+
+.text-white {
+    color: var(--white);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--primary-gold), transparent);
+    margin: 4rem 0;
+    opacity: 0.5;
+}
+
+/* ============================================
+   4. NAVIGATION BAR
+   ============================================ */
+.navbar {
+    background: var(--white);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary-gold);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo {
+    flex-shrink: 0;
+}
+
+.navbar-logo h1 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--dark-burgundy);
+    font-weight: 700;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-gold);
+    border-bottom-color: var(--primary-gold);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--dark-burgundy);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ============================================
+   5. HERO SECTION
+   ============================================ */
+.hero {
+    position: relative;
+    height: 600px;
+    background: linear-gradient(135deg, var(--dark-burgundy) 0%, var(--dark-blue) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="cross" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20,0 L20,40 M0,20 L40,20" stroke="rgba(212,175,55,0.05)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23cross)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    color: var(--white);
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: fadeInDown 0.8s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.4s backwards;
+}
+
+/* ============================================
+   6. BUTTONS
+   ============================================ */
+.btn {
+    display: inline-block;
+    padding: 0.875rem 2.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--primary-gold);
+    color: var(--dark-burgundy);
+    border-color: var(--primary-gold);
+}
+
+.btn-primary:hover {
+    background: var(--white);
+    color: var(--primary-gold);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--dark-burgundy);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+.btn-overlay {
+    background: var(--primary-gold);
+    color: var(--dark-burgundy);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* ============================================
+   7. SECTIONS
+   ============================================ */
+.section-light {
+    background: var(--white);
+    padding: 5rem 0;
+}
+
+.section-dark {
+    background: var(--dark-burgundy);
+    padding: 5rem 0;
+    color: var(--white);
+}
+
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+    color: var(--white);
+}
+
+.section-dark .section-title {
+    color: var(--primary-gold);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--dark-burgundy);
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: var(--primary-gold);
+}
+
+/* ============================================
+   8. HORARIOS SECTION
+   ============================================ */
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.horario-card {
+    background: var(--light-gray);
+    border-left: 4px solid var(--primary-gold);
+    padding: 2rem;
+    border-radius: 0;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+}
+
+.horario-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+    background: var(--white);
+}
+
+.horario-dia {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-burgundy);
+    margin-bottom: 1.5rem;
+    font-family: var(--font-serif);
+}
+
+.horario-times p {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   9. EVENTOS SECTION
+   ============================================ */
+.eventos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.evento-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.evento-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-gold);
+}
+
+.evento-image {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.evento-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.evento-card:hover .evento-image img {
+    transform: scale(1.05);
+}
+
+.evento-content {
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text-dark);
+}
+
+.evento-content h3 {
+    color: var(--dark-burgundy);
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.evento-data {
+    color: var(--primary-gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.evento-descricao {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.link-saiba-mais {
+    color: var(--dark-burgundy);
+    font-weight: 600;
+    display: inline-block;
+    border-bottom: 2px solid var(--primary-gold);
+    transition: var(--transition);
+}
+
+.link-saiba-mais:hover {
+    color: var(--primary-gold);
+    padding-right: 5px;
+}
+
+/* ============================================
+   10. AVISOS SECTION
+   ============================================ */
+.avisos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.aviso-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--light-gray);
+    border-radius: 4px;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.aviso-item:hover {
+    border-left-color: var(--primary-gold);
+    box-shadow: var(--shadow-light);
+}
+
+.aviso-icon {
+    font-size: 2.5rem;
+    color: var(--primary-gold);
+    flex-shrink: 0;
+}
+
+.aviso-text h4 {
+    color: var(--dark-burgundy);
+    margin-bottom: 0.5rem;
+}
+
+.aviso-text p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   11. PAGE BANNER
+   ============================================ */
+.page-banner {
+    position: relative;
+    height: 350px;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-burgundy) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+    text-align: center;
+    margin-top: 0;
+}
+
+.page-banner h1 {
+    color: var(--white);
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.page-banner p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350"><defs><pattern id="cross2" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20,0 L20,40 M0,20 L40,20" stroke="rgba(212,175,55,0.03)" stroke-width="1"/></pattern></defs><rect width="1200" height="350" fill="url(%23cross2)"/></svg>');
+    opacity: 0.5;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* ============================================
+   12. BREADCRUMB
+   ============================================ */
+.breadcrumb {
+    background: var(--light-gray);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--medium-gray);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.breadcrumb a {
+    color: var(--dark-burgundy);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-gold);
+}
+
+/* ============================================
+   13. PASTORAIS GRID
+   ============================================ */
+.intro-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+
+.pastorais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.pastoral-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    border-top: 3px solid var(--primary-gold);
+}
+
+.pastoral-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-dark);
+}
+
+.pastoral-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.pastoral-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.pastoral-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(74, 14, 27, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.pastoral-card:hover .pastoral-overlay {
+    opacity: 1;
+}
+
+.pastoral-overlay .btn-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pastoral-info {
+    padding: 2rem;
+}
+
+.pastoral-info h3 {
+    color: var(--dark-burgundy);
+    margin-bottom: 1rem;
+}
+
+.pastoral-description {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.pastoral-meta {
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+}
+
+.coordenadores {
+    display: block;
+}
+
+/* ============================================
+   14. PASTORAL DETAIL PAGE
+   ============================================ */
+.pastoral-detail {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.coordenadores-section h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.coordenadores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.coordenador-card {
+    background: var(--light-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+}
+
+.coordenador-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.coordenador-image {
+    height: 250px;
+    overflow: hidden;
+    background: var(--medium-gray);
+}
+
+.coordenador-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.coordenador-card:hover .coordenador-image img {
+    transform: scale(1.05);
+}
+
+.coordenador-info {
+    padding: 1.5rem;
+}
+
+.coordenador-info h3 {
+    color: var(--dark-burgundy);
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.coordenador-cargo {
+    color: var(--primary-gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.coordenador-descricao {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ============================================
+   15. PASTORAL ABOUT SECTION
+   ============================================ */
+.pastoral-about h2 {
+    color: var(--dark-burgundy);
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.pastoral-about h3 {
+    color: var(--dark-burgundy);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--primary-gold);
+    padding-bottom: 0.5rem;
+}
+
+.pastoral-about p {
+    color: var(--text-dark);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.atividades-list {
+    display: grid;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.atividade-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--light-gray);
+    border-left: 3px solid var(--primary-gold);
+    border-radius: 2px;
+}
+
+.atividade-icon {
+    font-size: 2rem;
+    color: var(--dark-burgundy);
+    flex-shrink: 0;
+}
+
+.atividade-content h4 {
+    color: var(--dark-burgundy);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.atividade-content p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.back-button {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+/* ============================================
+   16. RELATED PASTORALS
+   ============================================ */
+.related-pastorals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.related-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.related-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--primary-gold);
+    transform: translateY(-5px);
+}
+
+.related-card h4 {
+    color: var(--white);
+    margin-bottom: 0.75rem;
+}
+
+.related-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   17. GALLERY
+   ============================================ */
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--dark-burgundy);
+    background: transparent;
+    color: var(--dark-burgundy);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--dark-burgundy);
+    color: var(--white);
+    border-color: var(--dark-burgundy);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    cursor: pointer;
+    animation: fadeIn 0.5s ease;
+}
+
+.gallery-item.hidden {
+    display: none;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(74, 14, 27, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-link {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-burgundy);
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.gallery-link:hover {
+    transform: scale(1.2);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(74, 14, 27, 0.95);
+    color: var(--white);
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transform: translateY(100%);
+    transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+}
+
+/* ============================================
+   18. LIGHTBOX
+   ============================================ */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    animation: fadeIn 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-image {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: var(--white);
+    font-size: 3rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 2001;
+}
+
+.lightbox-close:hover {
+    color: var(--primary-gold);
+}
+
+.lightbox-nav {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.lightbox-btn {
+    background: rgba(212, 175, 55, 0.3);
+    border: 2px solid var(--primary-gold);
+    color: var(--primary-gold);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    pointer-events: auto;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-btn:hover {
+    background: var(--primary-gold);
+    color: var(--dark-burgundy);
+}
+
+/* ============================================
+   19. HISTORIA PAGE
+   ============================================ */
+.historia-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.historia-text h2 {
+    margin-bottom: 1.5rem;
+}
+
+.historia-image {
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-dark);
+}
+
+.historia-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.placeholder-text {
+    background: linear-gradient(to right, var(--light-gray), var(--medium-gray), var(--light-gray));
+    padding: 2rem;
+    border-left: 3px solid var(--primary-gold);
+    color: var(--dark-gray);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 100px;
+}
+
+.placeholder-text i {
+    font-size: 2rem;
+    color: var(--primary-gold);
+    flex-shrink: 0;
+}
+
+/* Timeline Styles */
+.historia-timeline h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.timeline-container {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--primary-gold);
+    transform: translateX(-1px);
+}
+
+.timeline-item {
+    margin-bottom: 3rem;
+    width: 100%;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) .timeline-date {
+    text-align: right;
+    padding-right: 5%;
+}
+
+.timeline-item:nth-child(even) .timeline-date {
+    text-align: left;
+    padding-left: 5%;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-left: 52%;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-right: 52%;
+}
+
+.timeline-date {
+    width: 48%;
+    position: relative;
+}
+
+.placeholder-year {
+    display: inline-block;
+    background: var(--dark-burgundy);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.timeline-content {
+    background: var(--light-gray);
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: var(--shadow-light);
+    border-left: 3px solid var(--primary-gold);
+}
+
+.placeholder-title {
+    color: var(--dark-burgundy);
+    margin-bottom: 1rem;
+}
+
+.timeline-image {
+    margin-top: 1rem;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.timeline-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Liderança Section */
+.lideranca-section h2 {
+    text-align: center;
+    margin: 2rem 0 1.5rem;
+}
+
+.lideranca-section .intro-text {
+    margin-bottom: 2.5rem;
+}
+
+.lideres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.lider-card {
+    background: var(--light-gray);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    border-top: 3px solid var(--primary-gold);
+}
+
+.lider-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.lider-image {
+    height: 350px;
+    overflow: hidden;
+    background: var(--medium-gray);
+}
+
+.lider-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.lider-card:hover .lider-image img {
+    transform: scale(1.05);
+}
+
+.lider-info {
+    padding: 1.5rem;
+}
+
+.lider-info h3 {
+    color: var(--dark-burgundy);
+    margin-bottom: 0.5rem;
+}
+
+.lider-periodo {
+    color: var(--primary-gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.lider-descricao {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Valores Section */
+.valores-section h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.valor-card {
+    background: var(--light-gray);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 4px;
+    transition: var(--transition);
+    border-top: 3px solid var(--primary-gold);
+}
+
+.valor-card:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-5px);
+}
+
+.valor-icon {
+    font-size: 3rem;
+    color: var(--primary-gold);
+    margin-bottom: 1rem;
+}
+
+.valor-card h3 {
+    color: var(--dark-burgundy);
+    margin-bottom: 1rem;
+}
+
+.valor-card p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+/* Visão Section */
+.visao-section h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.visao-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.visao-image {
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-dark);
+}
+
+.visao-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================================
+   20. CTA SECTION
+   ============================================ */
+.cta-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+}
+
+.cta-content p {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+/* ============================================
+   21. FOOTER
+   ============================================ */
+.footer {
+    background: var(--dark-burgundy);
+    color: var(--white);
+    padding: 4rem 0 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h4 {
+    color: var(--primary-gold);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-section p {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--primary-gold);
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: var(--transition);
+    font-size: 1.3rem;
+}
+
+.social-links a:hover {
+    background: var(--primary-gold);
+    color: var(--dark-burgundy);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ============================================
+   22. ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   23. RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    
+    .navbar-menu {
+        gap: 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .navbar-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1rem;
+        display: none;
+        box-shadow: var(--shadow-light);
+    }
+    
+    .navbar-menu.active {
+        display: flex;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--medium-gray);
+    }
+    
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .page-banner p {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .historia-intro,
+    .visao-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-container::before {
+        left: 20px;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content,
+    .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 70px;
+        margin-right: 0;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-date,
+    .timeline-item:nth-child(even) .timeline-date {
+        width: 60px;
+        text-align: center;
+        padding: 0;
+    }
+    
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .lightbox-nav {
+        padding: 0 15px;
+    }
+    
+    .lightbox-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .gallery-filters {
+        gap: 0.75rem;
+    }
+    
+    .filter-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    
+    .hero {
+        height: 400px;
+    }
+    
+    .hero h2 {
+        font-size: 1.75rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-light,
+    .section-dark {
+        padding: 3rem 0;
+    }
+    
+    .navbar-logo h1 {
+        font-size: 1rem;
+    }
+    
+    .page-banner {
+        height: 250px;
+    }
+    
+    .page-banner h1 {
+        font-size: 1.5rem;
+    }
+    
+    .horarios-grid,
+    .pastorais-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gallery-item {
+        height: 250px;
+    }
+    
+    .coordenadores-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
